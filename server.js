@@ -38,7 +38,7 @@ If the photo shows no visible automotive issue, set severity to "Low", confidenc
         'Authorization': 'Bearer ' + GROQ_API_KEY
       },
       body: JSON.stringify({
-        model: 'meta-llama/llama-4-scout-17b-16e-instruct',
+        model: 'qwen/qwen3.6-27b',
         max_tokens: 1000,
         messages: [
           { role: 'system', content: sys },
@@ -78,7 +78,7 @@ app.post('/api/chat', async (req, res) => {
         'Authorization': 'Bearer ' + GROQ_API_KEY
       },
       body: JSON.stringify({
-        model: 'meta-llama/llama-4-scout-17b-16e-instruct',
+        model: 'qwen/qwen3.6-27b',
         max_tokens: 1000,
         messages: [
           { role: 'system', content: systemPrompt },
