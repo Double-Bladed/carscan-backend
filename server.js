@@ -54,6 +54,8 @@ If the photo shows no visible automotive issue, set severity to "Low", confidenc
     if (data.error) return res.status(500).json({ error: data.error.message });
 
     let text = (data.choices?.[0]?.message?.content || '').trim();
+    // Strip out <think>...</think> reasoning block
+    text = text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
     text = text.replace(/^```json/i, '').replace(/^```/, '').replace(/```$/, '').trim();
     const result = JSON.parse(text);
     res.json(result);
@@ -90,7 +92,9 @@ app.post('/api/chat', async (req, res) => {
     const data = await groqRes.json();
     if (data.error) return res.status(500).json({ error: data.error.message });
 
-    const reply = data.choices?.[0]?.message?.content?.trim() || "Sorry, I couldn't generate a response.";
+    const rawReply = data.choices?.[0]?.message?.content?.trim() || "Sorry, I couldn't generate a response.";
+    // Strip out <think>...</think> reasoning block that some models output
+    const reply = rawReply.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
     res.json({ reply });
   } catch (err) {
     console.error('Chat error:', err);
